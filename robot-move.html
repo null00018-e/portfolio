@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot Move | Robotics Portfolio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 35px 22px 60px;
+  background: white;
+  color: #172033;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.65;
+}
+
+.top-nav {
+  max-width: 1180px;
+  margin: 0 auto 30px;
+  padding-bottom: 17px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 19px;
+  border-bottom: 1px solid #e3e9f4;
+}
+
+.top-nav a {
+  color: #315a9d;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.top-nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 1180px;
+  margin: auto;
+}
+
+h1 {
+  color: #1d3767;
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.intro {
+  color: #536078;
+  font-size: 1.08rem;
+  max-width: 850px;
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #e8efff;
+  border: 1px solid #d7e2fb;
+  border-radius: 22px;
+  padding: 26px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.number {
+  color: #6684c2;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h2 {
+  color: #1d3767;
+  font-size: 1.3rem;
+  margin: 7px 0 12px;
+}
+
+.code-name {
+  color: #244477;
+  font-weight: bold;
+}
+
+.screenshot {
+  width: 100%;
+  height: auto;
+  border-radius: 13px;
+  border: 1px solid #cbd7ed;
+  margin-top: 18px;
+  display: block;
+}
+
+.caption {
+  color: #536078;
+  font-size: .9rem;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="top-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Me</a>
+  <a href="roles.html">Roles</a>
+  <a href="medbot.html">Medbot</a>
+  <a href="speedbot.html">Speedbot</a>
+  <a href="loops.html">Loops</a>
+  <a href="clawbot.html">Clawbot</a>
+  <a href="reflection.html">Reflection</a>
+  <a href="semester-test.html">Semester Test</a>
+  <a href="robot-move.html">Robot Move</a>
+  <a href="skills.html">Skills</a>
+  <a href="future.html">Future</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+
+<h1>Robot Move</h1>
+
+<p class="intro">
+For this challenge, I programmed the robot to respond to buttons
+drawn directly on the V5 Brain touchscreen. Instead of using a
+controller, I created four touchscreen buttons that allow the
+robot to turn left, turn right, move forward, and move backward.
+</p>
+
+<section class="grid">
+
+<article class="card">
+<span class="number">01</span>
+<h2>Creating the Touchscreen Buttons</h2>
+
+<p>
+I used the Brain.Screen commands to draw four rectangles on
+the V5 Brain screen. Each rectangle represents a direction:
+LEFT, FORWARD, BACKWARD, and RIGHT.
+</p>
+
+<p>
+I used different colors to distinguish the buttons and
+printAt() to put text inside each rectangle. The rectangles
+have specific X and Y coordinates, which are important because
+the program uses those coordinates to recognize which button
+is being touched.
+</p>
+</article>
+
+<article class="card">
+<span class="number">02</span>
+<h2>Using Movement Variables</h2>
+
+<p>
+I created four integer variables: x, y, z, and w. Each one
+represents a direction. The x variable represents LEFT,
+y represents FORWARD, z represents BACKWARD, and w represents
+RIGHT.
+</p>
+
+<p>
+When a touchscreen button is pressed, its corresponding
+variable switches between 0 and 1. The other three variables
+are reset to 0. This allows the program to remember which
+direction is selected while preventing multiple directions
+from being selected at the same time.
+</p>
+</article>
+
+<article class="card">
+<span class="number">03</span>
+<h2>The applyMovement() Function</h2>
+
+<p>
+I made a function called applyMovement() to control the
+drivetrain based on the movement variables.
+</p>
+
+<p>
+The function uses if and else if statements to check which
+variable is equal to 1. If x is 1, the robot turns left.
+If y is 1, it drives forward. If z is 1, it drives backward.
+If w is 1, it turns right.
+</p>
+
+<p>
+If none of the variables are selected, the else statement
+stops the drivetrain. This function keeps the movement code
+separate from the touchscreen detection code and makes the
+program easier to organize.
+</p>
+</article>
+
+<article class="card">
+<span class="number">04</span>
+<h2>Detecting Touches with Coordinates</h2>
+
+<p>
+Inside the main while loop, I used
+Brain.Screen.pressing() to check whether the touchscreen
+was being pressed.
+</p>
+
+<p>
+I then used xPosition() and yPosition() to find the exact
+location of the touch. The program compares those coordinates
+with the boundaries of each rectangle using if and else if
+statements.
+</p>
+
+<p>
+When the coordinates fall inside one of the buttons, the
+matching movement variable is switched on or off. This is
+how the robot knows which direction I want it to move.
+</p>
+</article>
+
+<article class="card">
+<span class="number">05</span>
+<h2>Drivetrain and Inertial Sensor</h2>
+
+<p>
+I used a smartdrive drivetrain with two drive motors and
+an inertial sensor. At the beginning of the program,
+vexcodeInit() calibrates the inertial sensor before the
+robot starts moving.
+</p>
+
+<p>
+I also set the driving speed to 40 percent and the turning
+speed to 30 percent. These settings control how quickly
+the robot moves when a touchscreen direction is selected.
+</p>
+</article>
+
+<article class="card">
+<span class="number">06</span>
+<h2>My Code</h2>
+
+<p>
+This screenshot shows the code I used to draw the four
+direction buttons on the V5 Brain touchscreen.
+</p>
+
+<img
+  class="screenshot"
+  src="robot-move-code.webp"
+  alt="My VEXcode V5 screenshot showing the touchscreen direction button code">
+
+<p class="caption">
+Screenshot from my VEXcode V5 project, Robot Move.
+</p>
+</article>
+
+<article class="card wide">
+<span class="number">07</span>
+<h2>What I Learned</h2>
+
+<p>
+This project helped me understand how to use touchscreen
+coordinates, variables, conditional statements, and functions
+together. I learned how to make the robot respond to physical
+touches on the Brain screen and how to use variables to
+remember which movement should be active. It also helped me
+understand how separate functions can organize a larger
+program and make it easier to manage.
+</p>
+</article>
+
+</section>
+</main>
+</body>
+</html>
+o
